@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #16130f;
+  --paper: #f5efe4;
+  --olive: #556243;
+  --sand: #d1bf9f;
+  --denim: #6b8198;
+  --accent: #c8ff2f;
+  --muted: #8a806f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-olive: var(--olive);
+  --color-sand: var(--sand);
+  --color-denim: var(--denim);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --font-display: var(--font-bebas);
+  --font-sans: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgb(209 191 159 / 0.35), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgb(107 129 152 / 0.2), transparent 30%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  min-width: max-content;
+  align-items: center;
+  animation: marquee 24s linear infinite;
+}
+
+.marquee-track span {
+  margin-right: 2.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.brutalist-card {
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  background-color: rgb(245 239 228 / 0.95);
+}
+
+.grit-bg {
+  background-image:
+    linear-gradient(rgb(22 19 15 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(22 19 15 / 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.cta-neon {
+  border: 3px solid var(--ink);
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.cta-neon:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .cta-neon {
+    transition: none;
+  }
+
+  .cta-neon:hover {
+    transform: none;
+  }
 }
